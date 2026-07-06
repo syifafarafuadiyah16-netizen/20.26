@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun, Sayang! 🎂</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blue: #4A90D9;
+            --blue-light: #6BACF0;
+            --blue-dark: #2E5C8A;
+            --purple-pastel: #C8B6E2;
+            --purple-light: #E0D4F0;
+            --purple-medium: #9D7FC9;
+            --black: #1A1A2E;
+            --black-soft: #16213E;
+            --white: #F5F5F7;
+            --pink-soft: #FFB5C5;
+            --gold: #FFD700;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--black) 0%, var(--black-soft) 50%, var(--blue-dark) 100%);
+            color: var(--white);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ===== LOADING SCREEN ===== */
+        #loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease;
+        }
+
+        #loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-onigiri {
+            font-size: 80px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .loading-text {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--purple-pastel);
+            margin-top: 20px;
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            border-bottom: 2px solid var(--purple-medium);
+        }
+
+        .nav-logo {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--purple-pastel);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--purple-pastel);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--purple-pastel);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(157, 127, 201, 0.15) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-greeting {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--purple-pastel);
+            font-size: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        .hero-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 80px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--blue-light), var(--purple-pastel), var(--pink-soft));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+
+        .hero-subtitle {
+            font-size: 22px;
+            color: var(--white);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero-onigiri {
+            font-size: 100px;
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .hero-quote {
+            background: rgba(157, 127, 201, 0.2);
+            border: 2px solid var(--purple-pastel);
+            border-radius: 20px;
+            padding: 15px 30px;
+            font-family: 'Fredoka', sans-serif;
+            color: var(--purple-pastel);
+            display: inline-block;
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        .btn-scroll {
+            margin-top: 30px;
+            background: linear-gradient(135deg, var(--blue), var(--purple-medium));
+            color: var(--white);
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(74, 144, 217, 0.4);
+        }
+
+        .btn-scroll:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(157, 127, 201, 0.6);
+        }
+
+        /* ===== TOGE CHIBI ART ===== */
+        .toge-chibi {
+            width: 200px;
+            height: 240px;
+            margin: 0 auto;
+            position: relative;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 42px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--purple-pastel);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '🍙';
+            display: block;
+            font-size: 30px;
+            margin-top: 10px;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-card {
+            background: linear-gradient(135deg, rgba(74, 144, 217, 0.15), rgba(157, 127, 201, 0.15));
+            border: 2px solid var(--purple-medium);
+            border-radius: 25px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .about-card h3 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--blue-light);
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .about-card p {
+            line-height: 1.8;
+            font-size: 17px;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        .toge-info {
+            background: rgba(26, 26, 46, 0.6);
+            border: 2px solid var(--blue);
+            border-radius: 25px;
+            padding: 40px;
+        }
+
+        .toge-info h3 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--purple-pastel);
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .toge-traits {
+            list-style: none;
+        }
+
+        .toge-traits li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(157, 127, 201, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .toge-traits li:last-child {
+            border-bottom: none;
+        }
+
+        .trait-icon {
+            font-size: 24px;
+        }
+
+        /* ===== MESSAGE CARDS ===== */
+        .messages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .message-card {
+            background: linear-gradient(135deg, rgba(74, 144, 217, 0.1), rgba(157, 127, 201, 0.1));
+            border: 2px solid var(--purple-medium);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(200, 182, 226, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .message-card:hover::before {
+            left: 100%;
+        }
+
+        .message-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--blue-light);
+            box-shadow: 0 15px 40px rgba(74, 144, 217, 0.3);
+        }
+
+        .message-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .message-card h4 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--blue-light);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .message-card p {
+            color: var(--white);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* ===== COUNTDOWN ===== */
+        .countdown-section {
+            text-align: center;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .countdown-box {
+            background: linear-gradient(135deg, var(--blue-dark), var(--black-soft));
+            border: 2px solid var(--purple-medium);
+            border-radius: 20px;
+            padding: 25px 30px;
+            min-width: 120px;
+        }
+
+        .countdown-number {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 48px;
+            color: var(--purple-pastel);
+            font-weight: 700;
+        }
+
+        .countdown-label {
+            font-size: 14px;
+            color: var(--blue-light);
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid var(--purple-medium);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .gallery-item:nth-child(1) { background: linear-gradient(135deg, #4A90D9, #9D7FC9); }
+        .gallery-item:nth-child(2) { background: linear-gradient(135deg, #9D7FC9, #C8B6E2); }
+        .gallery-item:nth-child(3) { background: linear-gradient(135deg, #2E5C8A, #4A90D9); }
+        .gallery-item:nth-child(4) { background: linear-gradient(135deg, #C8B6E2, #FFB5C5); }
+        .gallery-item:nth-child(5) { background: linear-gradient(135deg, #16213E, #2E5C8A); }
+        .gallery-item:nth-child(6) { background: linear-gradient(135deg, #6BACF0, #C8B6E2); }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            border-color: var(--blue-light);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 46, 0.8);
+            padding: 15px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay p {
+            color: var(--purple-pastel);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 14px;
+        }
+
+        /* ===== WISH SECTION ===== */
+        .wish-section {
+            text-align: center;
+        }
+
+        .wish-box {
+            max-width: 700px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(74, 144, 217, 0.15), rgba(157, 127, 201, 0.15));
+            border: 3px solid var(--purple-pastel);
+            border-radius: 30px;
+            padding: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .wish-box h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 32px;
+            color: var(--blue-light);
+            margin-bottom: 25px;
+        }
+
+        .wish-box p {
+            font-size: 18px;
+            line-height: 2;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .wish-signature {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--purple-pastel);
+            font-size: 22px;
+            margin-top: 30px;
+        }
+
+        /* ===== SURPRISE BUTTON ===== */
+        .surprise-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .surprise-btn {
+            background: linear-gradient(135deg, var(--purple-medium), var(--blue));
+            color: var(--white);
+            padding: 20px 50px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(157, 127, 201, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .surprise-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(74, 144, 217, 0.6);
+        }
+
+        .surprise-message {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            background: rgba(26, 26, 46, 0.8);
+            border: 2px dashed var(--purple-pastel);
+            border-radius: 20px;
+            font-size: 18px;
+            line-height: 1.8;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--black);
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 2px solid var(--purple-medium);
+        }
+
+        footer p {
+            color: var(--purple-pastel);
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        footer .heart {
+            color: var(--pink-soft);
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* ===== CONFETTI ===== */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* ===== FLOATING ONIGIRI ===== */
+        .floating-onigiri {
+            position: fixed;
+            font-size: 30px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 10s linear infinite;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            to {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        /* ===== TOGE SPEECH BUBBLES ===== */
+        .toge-speech {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--white);
+            color: var(--black);
+            padding: 15px 25px;
+            border-radius: 20px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 500;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 50;
+            cursor: pointer;
+            transition: all 0.3s;
+            max-width: 200px;
+        }
+
+        .toge-speech::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 30px;
+            border: 10px solid transparent;
+            border-top-color: var(--white);
+        }
+
+        .toge-speech:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 50px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .wish-box {
+                padding: 30px 20px;
+            }
+
+            .toge-speech {
+                bottom: 15px;
+                right: 15px;
+                font-size: 14px;
+                padding: 10px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== LOADING SCREEN ===== -->
+    <div id="loading">
+        <div class="loading-onigiri">🍙</div>
+        <div class="loading-text">Salmon... 🍣</div>
+    </div>
+
+    <!-- ===== FLOATING ONIGIRI BACKGROUND ===== -->
+    <div class="floating-onigiri" style="left: 10%; animation-delay: 0s;">🍙</div>
+    <div class="floating-onigiri" style="left: 30%; animation-delay: 2s;">🍙</div>
+    <div class="floating-onigiri" style="left: 50%; animation-delay: 4s;">🍙</div>
+    <div class="floating-onigiri" style="left: 70%; animation-delay: 6s;">🍙</div>
+    <div class="floating-onigiri" style="left: 90%; animation-delay: 8s;">🍙</div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav>
+        <div class="nav-logo">🍙 Toge's Day</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#messages">Messages</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#wish">Wish</a>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-greeting">✨ Happy Birthday ✨</div>
+
+            <!-- TOGE CHIBI SVG -->
+<div class="toge-chibi">
+    <img src="https://i.ibb.co.com/DnLLG0R/1000337320-removebg-preview.png" alt="Toge Chibi" style="width: 100%; height: 100%; object-fit: contain;">
+</div>
+                    
+                    <!-- Face -->
+                    <ellipse cx="100" cy="85" rx="42" ry="40" fill="#FFE0D0"/>
+                    
+                    <!-- Hair front -->
+                    <path d="M 55 55 Q 60 30 100 28 Q 140 30 145 55 Q 140 45 130 48 Q 120 40 100 42 Q 80 40 70 48 Q 60 45 55 55 Z" fill="#F0F0F0"/>
+                    <path d="M 58 60 Q 65 50 78 52 L 75 65 Q 68 62 58 60 Z" fill="#E8E8E8"/>
+                    <path d="M 142 60 Q 135 50 122 52 L 125 65 Q 132 62 142 60 Z" fill="#E8E8E8"/>
+                    
+                    <!-- Eyes -->
+                    <ellipse cx="82" cy="88" rx="6" ry="8" fill="#9D7FC9"/>
+                    <ellipse cx="118" cy="88" rx="6" ry="8" fill="#9D7FC9"/>
+                    <circle cx="83" cy="86" r="2" fill="#fff"/>
+                    <circle cx="119" cy="86" r="2" fill="#fff"/>
+                    
+                    <!-- Blush -->
+                    <ellipse cx="75" cy="100" rx="6" ry="4" fill="#FFB5C5" opacity="0.6"/>
+                    <ellipse cx="125" cy="100" rx="6" ry="4" fill="#FFB5C5" opacity="0.6"/>
+                    
+                    <!-- Mouth (hidden by collar - small line) -->
+                    <path d="M 93 105 Q 100 108 107 105" stroke="#CC9999" stroke-width="1.5" fill="none"/>
+                    
+                    <!-- Neck -->
+                    <rect x="88" y="120" width="24" height="20" fill="#FFE0D0"/>
+                    
+                    <!-- Body/Collar (high collar) -->
+                    <path d="M 50 140 Q 100 130 150 140 L 155 165 Q 100 155 45 165 Z" fill="#1A1A2E"/>
+                    <path d="M 55 155 Q 100 145 145 155 L 148 170 Q 100 160 52 170 Z" fill="#2E5C8A"/>
+                    
+                    <!-- Uniform body -->
+                    <path d="M 55 170 Q 100 160 145 170 L 150 220 Q 100 210 50 220 Z" fill="#1A1A2E"/>
+                    
+                    <!-- Collar details -->
+                    <line x1="100" y1="140" x2="100" y2="165" stroke="#4A90D9" stroke-width="2"/>
+                    
+                    <!-- Onigiri on shoulder -->
+                    <ellipse cx="55" cy="150" rx="12" ry="10" fill="#FFE8A0" transform="rotate(-20 55 150)"/>
+                    <rect x="50" y="146" width="10" height="5" fill="#1A1A2E" transform="rotate(-20 55 150)"/>
+                </svg>
+            </div>
+
+            <h1 class="hero-title">Selamat Ulang Tahun!</h1>
+            <p class="hero-subtitle">Untuk cowo akuuu yang spesial♡</p>
+            
+            <div class="hero-quote">iya, kamu spesial buat aku!🍙</div>
+            
+            <br>
+            <button class="btn-scroll" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+                Yuk Mulai! ✨
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about">
+        <h2 class="section-title">Tentang Kamu & Toge</h2>
+        <div class="about-container">
+            <div class="about-card">
+                <h3>🍙 Kenapa Toge Inumaki?</h3>
+                <p>
+                    Hai sayang! aku bikin ini buat kamuuuu soalnya aku ga bisa ngasih apa-apa, maafnyak telat kemarin eror.
+                    kamu mau tau ga kenapa aku pakai toge inumaki? pasti ga si soalnya kamu tau kenapa aku panggil kamu toge, tapi bilang IYA DEMI AKU atau AKU NGAMBEK.
+                    karena bukan hanya kamu yang agak mirip toge inumaki wajahnya eh-otdnya de tapi juga kamu tuh kaya toge inumaki yang selalu menjaga orang-orang di sekitarnya dengan kekuatannya,
+                    kamu juga selalu jadi pelindung aku, aku tuh kadang bilang "aku bilangin cowo aku ah" ke temen aku yang menurut aku ngegganggu hehe, alay ya? ya mangap.
+                </p>
+                <p>
+                    toge jarang ngomong karena kutukan kekuatannya, tapi setiap kata yang dia ucapkan punya makna
+                    yang dalam. Sama kayak kamu — kamu nggak perlu banyak ngomong, kehadiranmu aja udah cukup
+                    buat bikin aku ngerasa aman dan feeling lonely tapi gapapa aku kan anu-anjay.
+                </p>
+                <p>
+                    Dan kayak Toge yang cuma ngomong pakai bahan onigiri, cinta kita juga simpel tapi penuh arti. asikk gelooo diajarin siapanyak aku gitu
+                </p>
+            </div>
+
+            <div class="toge-info">
+                <h3>wishlistyang mau aku lakuin sama kamuuuuu</h3>
+                <ul class="toge-traits">
+                    <li><span class="trait-icon">🍙</span> bikim onigiri</li>
+                    <li><span class="trait-icon">️⛰️</span> naik gunung</li>
+                    <li><span class="trait-icon">🎮</span> main ps</li>
+                    <li><span class="trait-icon">⚽️</span> nonton bola</li>
+                    <li><span class="trait-icon">🌅</span> lihat sunset</li>
+                    <li><span class="trait-icon">📷</span> photobox</li>
+                    <li><span class="trait-icon">👕</span> pakai baju couple</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MESSAGES SECTION ===== -->
+    <section id="messages">
+        <h2 class="section-title">Pesan-Pesan Spesial</h2>
+        <div class="messages-grid">
+            <div class="message-card">
+                <div class="message-icon">🎂</div>
+                <h4>Happy Level Up syangg!</h4>
+                <p>
+                   Cayanggggg...cieee ultahhhh makin tuaaaaaa. Semoga kamu sehat selalu, bahagia terus, bisa ngewujudin apa yang kamu mau, selalu sayang sama aku, makin rajin, pinter, ganteng, rezekinya lancarrr, jadi ci i o anjay.
+kalau kamu udah sukses, udah seneng jangan lupain aku ya syanggggg pokoknya gamauuu, aku syangggggg banget sama kamu, ga boleh benci sama diri ya togeee, kalau ada masalah tuh cerita jangan malah ngerokok aku jadi ngerasa gagal jadi pacar kamu.
+            </div>
+
+            <div class="message-card">
+                <div class="message-icon">💜</div>
+                <h4>kamu ultramine</h4>
+                <p>
+                    makasih ya syang selalu ada buat aku waktu aku ada masalah, dengan cara kamu denegrin aku itu udah bikin aku ga sedih lagi karena aku ngerasa ga sendirian.
+                </p>
+            </div>
+
+            <div class="message-card">
+                <div class="message-icon">🍙</div>
+                <h4>Salmon = I Love You</h4>
+                <p>
+                    di toge's language, "salmon" artinya iya/oke. dan kalau kamu nanya "aku sayang kamu, mau
+                    bareng terus ga?", jawabanku: SALMON! Selalu salmon buat kamu. apasi aih
+                </p>
+            </div>
+
+            <div class="message-card">
+                <div class="message-icon">⭐</div>
+                <h4>Wishes for You</h4>
+                <p>
+                    semoga mencapai semuaaaa impian kamu, sehat selalu, kerjaanya lancar, dan
+                    selalu bahagia. semoga kamu ga bakal pernah capek ngadepin random nya aku.
+                </p>
+            </div>
+
+            <div class="message-card">
+                <div class="message-icon">🌙</div>
+                <h4>Bonito Flakes!</h4>
+                <p>
+                    di toge's language, "bonito flakes" artinya bagus/keren. dan kamu, sayang, adalah
+                    BONITO FLAKES banget! Kamu keren, baik, dan perfect di mata aku. anjay
+                </p>
+            </div>
+
+            <div class="message-card">
+                <div class="message-icon">💙</div>
+                <h4>Forever & Always</h4>
+                <p>
+                  syang, perjuangan kamu sekarang bukan cuma buat diri kamu sendiri, tapi juga bentuk bakti kamu buat ortu kamu. setiap keberhasilan yang kamu kejar adalah pembuka jalan bahagia buat mereka. jangan redup ya semangatnya? kalau kamu butuh sandaran/tempat berbagi lelah, aku selalu ada di sini buat kamu. 
+mungkin di mata kamu aku masih muda banget/bahkan masih kelihatan kayak bocil yang belum paham banyak hal, marah² gajelas, ngambek, rewel dsb, makanya kamu kadang ragu buat cerita soal masalah kamu. tapi plisss percaya, aku selalu di sini buat kamu, segimana pun randomnya aku sehari². aku pengen jadi orang yang bisa kamu andalin saat kamu capek.
+                    Whatever happens, aku di sini. through ups and downs, through every battle kayak
+                    toge yang nggak pernah ninggalin timnya, aku juga nggak akan pernah ninggalin kamu.
+                    Happy Birthday, mbg. 
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALLERY SECTION ===== -->
+    <section id="gallery">
+        <h2 class="section-title">Gallery Kenangan</h2>
+        <div class="gallery-grid">
+<div class="gallery-item">
+    <img src="https://i.ibb.co.com/hx6d8MVq/1783304853695.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 17px;">
+    <div class="gallery-overlay">
+                    <p>ai ini syang, itu cowonya kamu emang ga kelihata  aja dari promptnya</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                    <img src="https://i.ibb.co.com/7M6cPw8/6049a33d2ef0afece378715db55952a9.jpg" style="width: 100%; height: 100%; object-fit: cover; border-radius: 17px;">
+                <div class="gallery-overlay">
+                    <p>Happy Birthday syang</p>
+                </div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 20px; color: var(--purple-pastel); font-size: 14px; opacity: 0.7;">
+            *Hover setiap kotak buat lihat captionnya ya! 📸
+        </p>
+    </section>
+
+    <!-- ===== WISH SECTION ===== -->
+    <section id="wish" class="wish-section">
+        <h2 class="section-title">Happy Birthday Wish</h2>
+        <div class="wish-box">
+            <h3>🍙 Untuk Kamu, Sayang 🍙</h3>
+            <p>
+                Selamat ulang tahun! 🎉🎂
+            </p>
+            <p>
+                Hari ini adalah hari spesial buat orang yang paling spesial di hidup aku.
+                kamu itu kayak toge inumaki versi real life keren, kaku, kuat, dan walau
+                kadang diem aja, tapi kehadiran kamu selalu bikin dunia jadi lebih baik.
+            </p>
+            <p>
+                Makasih udah jadi tempat aku pulang. makasih udah sabar sama aku. makasih
+                udah selalu ada di setiap suka dan duka. Kamu itu salmonku, ultramine,
+                dan tunaku (apasi makin kesini makin gj de, jangan ketawa hmph!aku juga ish gmn gt hahahahahaha).
+            </p>
+            <p>
+                Di umur yang baru ini, semoga kamu makin sukses, sehat terus, bahagia terus,
+                dan makin sayang sama aku ya haha. I love you more than words can say
+                and more than toge can speak!♡♡. anjay
+            </p>
+            <div class="wish-signature">
+                Always yours, <br>
+                💕 Seseorang yang sayang banget sama kamu 💕
+            </div>
+        </div>
+
+        <div class="surprise-container">
+            <button class="surprise-btn" onclick="showSurprise()">
+                🎁 Klik buat lihat kadonya!
+            </button>
+            <div class="surprise-message" id="surpriseMsg">
+                <h3 style="color: var(--blue-light); font-family: 'Fredoka', sans-serif; margin-bottom: 15px;">
+                    ✨ tadaaaaa✨
+                </h3>
+                <p style="color: var(--purple-pastel); font-size: 20px; margin-bottom: 10px;">
+                    "Kelp!" 🍙
+                </p>
+                <p style="color: var(--white);">
+                    Itu artinya "Halo" di bahasa Toge. Dan halomu di tahun ini adalah:<br><br>
+                    🎂 <strong style="color: var(--blue-light);">Happiness</strong> yang tiada henti<br>
+                    💪 <strong style="color: var(--purple-pastel);">Strength</strong> buat lewatin semua rintangan<br>
+                    💜 <strong style="color: var(--pink-soft);">Love</strong> yang makin besar tiap hari<br>
+                    ✨ <strong style="color: var(--gold);">Dreams</strong> yang jadi kenyataan<br><br>
+                    🗿<strong style="color: var(--grey);">anu</strong> aku udah beli...tapi kan kata kamu boleh beliin kamu kalau udah ketemu, jadi aku ngasih nya kalau ketemu aja, sini kerumah buat ambil.
+tapi syarat kerumah, aku harus LEGAL dulu.
+hehe...maaf ya cayangggg, aku ga bisa co gituu takut nyasar lagi, kamu ngasih alamatnya gajelas, hmph!!<br><br>
+                    <span style="font-family: 'Fredoka', sans-serif; font-size: 22px; color: var(--purple-pastel);">
+                        I love you, forever and always! 💕
+                    </span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>
+            🍙 Dibuat dengan <span class="heart">💜</span> buat cowo terbaik di dunia 🍙
+        </p>
+        <p style="font-size: 14px; margin-top: 10px; opacity: 0.7;">
+            "Salmon, tuna, bonito flakes... semua artinya I LOVE YOU" 💙💜
+        </p>
+    </footer>
+
+    <!-- ===== TOGE SPEECH BUBBLE ===== -->
+    <div class="toge-speech" id="togeSpeech" onclick="changeTogeSpeech()">
+        Salmon! 🍙
+    </div>
+
+    <script>
+        // ===== LOADING SCREEN =====
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading').classList.add('hidden');
+            }, 2000);
+        });
+
+        // ===== CONFETTI =====
+        function createConfetti() {
+            const colors = ['#4A90D9', '#9D7FC9', '#C8B6E2', '#FFB5C5', '#FFD700', '#6BACF0'];
+            const shapes = ['🍙', '✨', '💜', '💙', '🎉', '⭐'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(function() {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    
+                    const isEmoji = Math.random() > 0.5;
+                    if (isEmoji) {
+                        confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                        confetti.style.fontSize = '20px';
+                        confetti.style.width = 'auto';
+                        confetti.style.height = 'auto';
+                    } else {
+                        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    }
+                    
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-20px';
+                    confetti.style.position = 'fixed';
+                    confetti.style.zIndex = '9999';
+                    confetti.style.pointerEvents = 'none';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    const duration = 3000 + Math.random() * 2000;
+                    const horizontalShift = (Math.random() - 0.5) * 200;
+                    
+                    confetti.animate([
+                        { transform: `translate(0, 0) rotate(0deg)`, opacity: 1 },
+                        { transform: `translate(${horizontalShift}px, ${window.innerHeight + 50}px) rotate(720deg)`, opacity: 0 }
+                    ], {
+                        duration: duration,
+                        easing: 'cubic-bezier(0.5, 0.5, 0.5, 1)'
+                    });
+                    
+                    setTimeout(function() {
+                        confetti.remove();
+                    }, duration);
+                }, i * 50);
+            }
+        }
+
+        // Run confetti on load
+        setTimeout(createConfetti, 2500);
+
+        // ===== TOGE SPEECH BUBBLES =====
+        const togeWords = [
+            'Salmon! 🍙 (Iya, kamu keren!)',
+            'Tuna~ 🐟 (Nggak ada yang bisa ngalahin kamu!)',
+            'Bonito flakes! ✨ (Kamu the best!)',
+            'Kelp! 🍙 (Halo sayang!)',
+            'Salmon flakes! 💜 (Aku sayang kamu!)',
+            'Mustard leaf! 🌿 (Ayo bareng terus!)',
+            'Tuna mayo! 🍣 (Kamu lucu banget!)',
+            'Caviar~ ✨ (Kamu precious!)',
+            'Salmon roe! 🍙 (Happy Birthday!)',
+        ];
+
+        let speechIndex = 0;
+        function changeTogeSpeech() {
+            speechIndex = (speechIndex + 1) % togeWords.length;
+            document.getElementById('togeSpeech').textContent = togeWords[speechIndex];
+            
+            // Little bounce animation
+            const speech = document.getElementById('togeSpeech');
+            speech.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                speech.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        // Auto change every 5 seconds
+        setInterval(changeTogeSpeech, 5000);
+
+        // ===== SURPRISE BUTTON =====
+        function showSurprise() {
+            const msg = document.getElementById('surpriseMsg');
+            if (msg.style.display === 'block') {
+                msg.style.display = 'none';
+            } else {
+                msg.style.display = 'block';
+                createConfetti();
+                msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ===== INTERSECTION OBSERVER FOR ANIMATIONS =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe message cards
+        document.querySelectorAll('.message-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+            observer.observe(card);
+        });
+
+        // Observe gallery items
+        document.querySelectorAll('.gallery-item').forEach((item, index) => {
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.8)';
+            item.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+            observer.observe(item);
+        });
+
+        // ===== FLOATING ONIGIRI CONTINUOUS =====
+        function createFloatingOnigiri() {
+            const onigiri = document.createElement('div');
+            onigiri.className = 'floating-onigiri';
+            onigiri.textContent = Math.random() > 0.5 ? '🍙' : '💜';
+            onigiri.style.left = Math.random() * 100 + '%';
+            onigiri.style.fontSize = (20 + Math.random() * 20) + 'px';
+            onigiri.style.animationDuration = (8 + Math.random() * 6) + 's';
+            onigiri.style.opacity = 0.2 + Math.random() * 0.3;
+            
+            document.body.appendChild(onigiri);
+            
+            setTimeout(() => {
+                onigiri.remove();
+                createFloatingOnigiri();
+            }, 14000);
+        }
+
+        // Start continuous floating onigiri
+        for (let i = 0; i < 3; i++) {
+            setTimeout(createFloatingOnigiri, i * 3000);
+        }
+
+        // ===== CAKE CANDLE BLOW INTERACTION =====
+        // Easter egg: double click anywhere on hero to trigger confetti
+        let clickCount = 0;
+        document.querySelector('.hero').addEventListener('click', function() {
+            clickCount++;
+            if (clickCount === 2) {
+                createConfetti();
+                clickCount = 0;
+                
+                // Show special message
+                const specialMsg = document.createElement('div');
+                specialMsg.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: linear-gradient(135deg, var(--blue), var(--purple-medium));
+                    color: white;
+                    padding: 30px 50px;
+                    border-radius: 25px;
+                    font-family: 'Fredoka', sans-serif;
+                    font-size: 24px;
+                    z-index: 9999;
+                    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+                    text-align: center;
+                    animation: fadeIn 0.3s ease;
+                `;
+                specialMsg.innerHTML = '🎉 SURPRISE! 🎉<br><span style="font-size: 18px;">Double click = double love! 💜</span>';
+                document.body.appendChild(specialMsg);
+                
+                setTimeout(() => {
+                    specialMsg.style.opacity = '0';
+                    specialMsg.style.transition = 'opacity 0.5s';
+                    setTimeout(() => specialMsg.remove(), 500);
+                }, 2000);
+            }
+            setTimeout(() => { clickCount = 0; }, 500);
+        });
+
+        // ===== MUSIC TOGGLE (Optional ambient) =====
+        // Using Web Audio API for a simple birthday melody
+        let audioContext = null;
+        let isPlaying = false;
+
+        function playBirthdayMelody() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            if (isPlaying) {
+                audioContext.close();
+                audioContext = null;
+                isPlaying = false;
+                return;
+            }
+
+            isPlaying = true;
+            const notes = [
+                { freq: 261.63, dur: 0.3 }, // C
+                { freq: 261.63, dur: 0.3 }, // C
+                { freq: 293.66, dur: 0.5 }, // D
+                { freq: 261.63, dur: 0.5 }, // C
+                { freq: 349.23, dur: 0.5 }, // F
+                { freq: 329.63, dur: 0.8 }, // E
+                { freq: 0, dur: 0.3 },      // pause
+                { freq: 261.63, dur: 0.3 }, // C
+                { freq: 261.63, dur: 0.3 }, // C
+                { freq: 293.66, dur: 0.5 }, // D
+                { freq: 261.63, dur: 0.5 }, // C
+                { freq: 392.00, dur: 0.5 }, // G
+                { freq: 349.23, dur: 0.8 }, // F
+            ];
+
+            let time = audioContext.currentTime;
+            notes.forEach(note => {
+                if (note.freq > 0) {
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioContext.destination);
+                    osc.frequency.value = note.freq;
+                    osc.type = 'sine';
+                    gain.gain.setValueAtTime(0.15, time);
+                    gain.gain.exponentialRampToValueAtTime(0.001, time + note.dur);
+                    osc.start(time);
+                    osc.stop(time + note.dur);
+                }
+                time += note.dur;
+            });
+        }
+
+        // Add music button to nav
+        const navLogo = document.querySelector('.nav-logo');
+        navLogo.style.cursor = 'pointer';
+        navLogo.addEventListener('click', playBirthdayMelody);
+        navLogo.title = "Klik untuk musik! 🎵";
+    </script>
